@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Formulario</title>
+</head>
+<body id="pagina">
+    <section id="bienvenido">
+
+    <!-- Pantalla inicio -->
+    <div v-if="!iniciado">  <!-- != no -->
+        <h2 >Hola Guap@</h2>
+
+        <input  type="text"
+               v-model="nombre"
+               placeholder="Escribe tu nombre">
+
+        <button    @click="iniciar" :disabled="nombre === ''">
+            Continuar
+        </button>
+    </div>
+
+    <!-- Pantalla del test -->
+    <div v-else>
+        <header v-if="!finalizado">
+            <h1>Hola Bienvenido {{ nombre }}</h1>
+        </header>
+
+        <p  v-if="!finalizado">Responde el test:</p>
+
+
+        <!--test-->
+     
+        
+        <div v-if="!finalizado">
+
+  <h3>{{ preguntas[preguntaActual].texto }}</h3>
+
+  <div class="opciones">
+    <label v-for="(opcion, index) in preguntas[preguntaActual].opciones"
+           :key="index"
+           class="opcion">
+
+      <input type="radio"
+             :name="'pregunta-' + preguntaActual"
+             :value="index"
+             v-model="respuestaSeleccionada">
+
+      <img :src="opcion.imagen" alt="">
+      <p>{{ opcion.texto }}</p>
+
+    </label>
+  </div>
+
+  <button @click="siguiente"
+          :disabled="respuestaSeleccionada === null">
+    Siguiente
+  </button>
+
+</div>
+
+<!-- RESULTADO -->
+<div v-else>
+  <h2>{{ nombre }}, tu puntuación es: {{ puntaje }}</h2>
+
+  <p v-if="puntaje <= 3">Resultado: Introvertido 😌</p>
+  <p v-else-if="puntaje <= 6">Resultado: Equilibrado 😎</p>
+  <p v-else="puntaje > 6">Resultado: Extrovertido 😄</p>
+</div>
+
+
+
+      </article>
+
+    </div>
+
+    </section>
+
+    <script src="miscript.js"></script> 
+    <script>
+        const mountedApp = ap1.mount('#bienvenido');
+        
+
+
+
+    </script>
+    
+</body>
+</html>
